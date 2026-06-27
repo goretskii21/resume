@@ -3,6 +3,7 @@ import { profile } from "../content/profile";
 
 const pageTitle = `${profile.latinName} - ${profile.role}`;
 const description = profile.summary;
+const contactFormUrl = "https://forms.cloud.microsoft/r/rCRj2S84mm";
 ---
 
 <!doctype html>
@@ -43,6 +44,7 @@ const description = profile.summary;
               {profile.links.map((link) => (
                 <a href={link.href} target="_blank" rel="noreferrer">{link.label}</a>
               ))}
+              <a href="#contact">Contact</a>
             </div>
           </div>
 
@@ -107,6 +109,24 @@ const description = profile.summary;
         <ol>
           {profile.principles.map((principle) => <li>{principle}</li>)}
         </ol>
+      </section>
+
+      <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="contact-heading">
+          <div>
+            <p class="section-kicker">Contact</p>
+            <h2 id="contact-title">Start a Conversation</h2>
+          </div>
+          <a class="contact-link" href={contactFormUrl} target="_blank" rel="noreferrer">
+            Open form
+          </a>
+        </div>
+        <iframe
+          class="contact-frame"
+          src={contactFormUrl}
+          title="Contact form"
+          loading="lazy"
+        ></iframe>
       </section>
     </main>
   </body>
@@ -244,6 +264,12 @@ const description = profile.summary;
     color: #172026;
   }
 
+  .actions a:last-child {
+    border-color: #0f766e;
+    background: #0f766e;
+    color: #fffdf8;
+  }
+
   .signal-panel {
     padding: 22px;
     border: 1px solid #d8d1c4;
@@ -370,7 +396,7 @@ const description = profile.summary;
   }
 
   .principles {
-    border-bottom: 0;
+    border-bottom: 1px solid #d8d1c4;
   }
 
   .principles ol {
@@ -402,6 +428,43 @@ const description = profile.summary;
     font-weight: 800;
   }
 
+  .contact-section {
+    border-bottom: 0;
+  }
+
+  .contact-heading {
+    display: flex;
+    gap: 20px;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    min-height: 44px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    padding: 0 18px;
+    border: 1px solid #172026;
+    border-radius: 8px;
+    background: #172026;
+    color: #fffdf8;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .contact-frame {
+    width: 100%;
+    height: min(760px, 82vh);
+    min-height: 620px;
+    display: block;
+    border: 1px solid #d8d1c4;
+    border-radius: 8px;
+    background: #fffdf8;
+  }
+
   @media (max-width: 820px) {
     .page-shell {
       width: min(100% - 24px, 680px);
@@ -416,6 +479,7 @@ const description = profile.summary;
     .identity,
     .hero-grid,
     .split,
+    .contact-heading,
     .principles ol {
       grid-template-columns: 1fr;
     }
@@ -430,6 +494,11 @@ const description = profile.summary;
 
     .skill-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contact-heading {
+      display: grid;
+      align-items: start;
     }
   }
 
@@ -448,6 +517,15 @@ const description = profile.summary;
 
     .actions a {
       width: 100%;
+    }
+
+    .contact-link {
+      width: 100%;
+    }
+
+    .contact-frame {
+      height: 720px;
+      min-height: 560px;
     }
 
     .skill-grid {
